@@ -2,7 +2,7 @@
 ---------------------------------------------------------------------------
 
                                    Blimp
-                                   4.0.4
+                                 4.1.0.b26
 
              Blimp was developed with funding from Institute of
            Education Sciences awards R305D150056 and R305D190002.
@@ -115,7 +115,14 @@ MODEL INFORMATION:
 
 WARNING MESSAGES:
 
-  No warning messages.
+  WARNING: The focal predictor "x" is not centered.
+           Simple intercepts in the conditional effects table are
+           evaluated at a score of zero on the focal predictor.
+  
+  WARNING: The focal predictor "m" is not centered.
+           Simple intercepts in the conditional effects table are
+           evaluated at a score of zero on the focal predictor.
+  
 
 
 MODEL FIT:
@@ -195,6 +202,23 @@ Proportion Variance Explained
 
 
 
+Conditional Effects                Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+  x | d @ 0                                                                                                   
+    Intercept                        24.893      0.732     23.451     26.333   1156.472      0.000   6904.713 
+    Slope                             8.096      1.460      5.215     11.000     30.767      0.000   6782.330 
+                                                                                                              
+  x | d @ 1                                                                                                   
+    Intercept                        23.901      1.071     21.785     25.989    498.372      0.000   7178.221 
+    Slope                             8.478      1.566      5.427     11.597     29.410      0.000   7162.110 
+                                                                                                              
+                                ------------------------------------------------------------------------------
+
+                                NOTE: Intercepts are computed by setting all predictors
+                                      not involved in the conditional effect to zero.
+
+
+
 Outcome Variable:  y          
 
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
@@ -226,6 +250,23 @@ Proportion Variance Explained
 
 
 
+Conditional Effects                Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+  m | d @ 0                                                                                                   
+    Intercept                         7.922      1.640      4.739     11.149     23.389      0.000   6856.028 
+    Slope                             0.224      0.061      0.103      0.341     13.484      0.000   6568.834 
+                                                                                                              
+  m | d @ 1                                                                                                   
+    Intercept                         9.508      2.005      5.588     13.511     22.586      0.000   7900.893 
+    Slope                             0.205      0.074      0.059      0.347      7.709      0.005   7568.251 
+                                                                                                              
+                                ------------------------------------------------------------------------------
+
+                                NOTE: Intercepts are computed by setting all predictors
+                                      not involved in the conditional effect to zero.
+
+
+
 GENERATED PARAMETERS:
 
   Summaries based on 10000 iterations using 4 chains.
@@ -239,6 +280,14 @@ Parameters                         Estimate     StdDev       2.5%      97.5%    
   indirect_d1                         1.689      0.709      0.473      3.242      5.978      0.014   7771.258 
   indirect_dif                       -0.089      0.882     -1.821      1.704      0.007      0.932   7710.537 
 
+                                ------------------------------------------------------------------------------
+
+Conditional Effects                Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+  (alpha + alphadif*d)*(beta + betadif*d)
+    d @ 0                             1.767      0.595      0.740      3.074      9.234      0.002   6903.070 
+    d @ 1                             1.689      0.709      0.473      3.242      5.978      0.014   7771.258 
+                                                                                                              
                                 ------------------------------------------------------------------------------
 
 

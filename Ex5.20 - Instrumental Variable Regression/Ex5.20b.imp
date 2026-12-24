@@ -2,10 +2,8 @@ DATA: ivreg.dat;
 VARIABLES: z x y;
 MISSING: 999;
 MODEL:
-  x ~ 1@x_icept z@alpha%1;
-  xpredicted = x_icept + alpha*z;
-  xresidual = x - (x_icept + alpha*z);
-  y ~ xpredicted xresidual;
+  x ~ z;
+  y ~ x x.residual;
 SEED: 90291;
 BURN: 10000;
 ITER: 10000;

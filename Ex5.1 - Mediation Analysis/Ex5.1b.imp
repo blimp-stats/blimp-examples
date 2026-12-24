@@ -6,7 +6,7 @@ m ~ x@alpha%1;           # Specify starting value that is nonzero
 y ~ x (m / alpha)@indirect;
 PARAMETERS:
 indirect ~ normal(0, 10); # Informative Prior on Indirect effect
-alpha ~ normal(0, Inf);  # Uniformative Prior on A path
+alpha ~ normal(0, Inf);  # Uninformative Prior on A path
 SEED: 90291;
 BURN: 20000;
 ITERATIONS: 20000;

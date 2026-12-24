@@ -13,6 +13,7 @@ MODEL:
   beta0_j ~~ beta1_j;
   level1.model:
   y_i ~ 1@beta0_j x_i@beta1_j;
+SIMPLE: x_i | m_j;
 SEED: 90291;
 BURN: 10000;
 ITER: 10000;

@@ -11,11 +11,18 @@ MODEL:
   phi_j ~ w1_j w2_j;
   beta_j ~ w1_j w2_j;
   level1.models:
+  ylag_c = y_i.lag - ymean_j;
+  x_c = x_i - xmean_j;
   x_i ~ 1@xmean_j;
-  y_i ~ 1@ymean_j (y_i.lag - ymean_j)@phi_j (x_i - xmean_j)@beta_j;
+  y_i ~ 1@ymean_j ylag_c@phi_j x_c@beta_j;
   variance.model:
   logvar_j ~ 1 w1_j w2_j;
   var(y_i) ~ 1@logvar_j;
+SIMPLE:
+  ylag_c | w1_j;
+  ylag_c | w2_j;
+  x_c | w1_j;
+  x_c | w2_j;
 SEED: 90291;
 BURN: 20000;
 ITER: 20000;
