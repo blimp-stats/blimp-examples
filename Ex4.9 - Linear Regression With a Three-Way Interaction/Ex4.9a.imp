@@ -1,0 +1,9 @@
+DATA: data31.dat;
+VARIABLES: id y x m z;
+MISSING: 999;
+CENTER: x m z;
+MODEL: y ~ x m z x*m x*z m*z x*m*z;
+SIMPLE: x | m and z;
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;
