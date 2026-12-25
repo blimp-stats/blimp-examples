@@ -1,0 +1,15 @@
+DATA: data32.dat;
+VARIABLES: id y x m w;
+MISSING: 999;
+CENTER: x w;
+MODEL:
+  m ~ x@alpha w x*w@alphamod;
+  y ~ m@beta x;
+SIMPLE:
+  x | w;
+  (alpha + alphamod*w)*beta | w;
+PARAMETERS:
+  index = alphamod * beta;
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;

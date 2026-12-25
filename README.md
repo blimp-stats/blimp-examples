@@ -32,24 +32,26 @@
 ## CHAPTER 5: PATH ANALYSIS AND LATENT VARIABLE MODEL EXAMPLES
 
 - 5.1: Mediation Analysis  
-- 5.2: Moderated Mediation  
-- 5.3: Mediation With a Binary Outcome  
-- 5.4: Mediation With a Categorical Mediator  
-- 5.5: Mediation With a Count Outcome  
-- 5.6: Mediation With a Zero-Inflated Count Outcome  
-- 5.7: CFA With Continuous Indicators  
-- 5.8: CFA With Binary Indicators (2-Parameter IRT Model)  
-- 5.9: CFA With Ordinal Indicators  
-- 5.10: Imputing Latent Response Scores for Item-Level Factor Analysis  
-- 5.11: Skewed Indicators With a Yeo-Johnson Transformation  
-- 5.12: Latent Variable Regression Model  
-- 5.13: Latent-by-Manifest Variable Interaction  
-- 5.14: Moderated Nonlinear Factor Analysis (MNLFA)  
-- 5.15: Latent-by-Latent Variable Interaction  
-- 5.16: Three-Way Latent Variable Interaction  
-- 5.17: Latent Growth Curve Model
-- 5.18: Residual SEM: AR1 Growth Model
-- 5.19: Random Intercept Cross-Lagged Panel Model (RI-CLPM)
+- 5.2: Moderated Mediation With a Discrete Moderator  
+- 5.3: Moderated Mediation With a Continuous Moderator  
+- 5.4: Mediation With a Binary Outcome  
+- 5.5: Mediation With a Categorical Mediator  
+- 5.6: Mediation With a Count Outcome  
+- 5.7: Mediation With a Zero-Inflated Count Outcome  
+- 5.8: CFA With Continuous Indicators  
+- 5.9: CFA With Binary Indicators (2-Parameter IRT Model)  
+- 5.10: CFA With Ordinal Indicators  
+- 5.11: Imputing Latent Response Scores for Item-Level Factor Analysis  
+- 5.12: Skewed Indicators With a Yeo-Johnson Transformation  
+- 5.13: Latent Variable Regression Model  
+- 5.14: Latent-by-Manifest Variable Interaction  
+- 5.15: Moderated Nonlinear Factor Analysis (MNLFA)  
+- 5.16: Latent-by-Latent Variable Interaction  
+- 5.17: Three-Way Latent Variable Interaction  
+- 5.18: Latent Growth Curve Model
+- 5.19: Residual SEM: AR1 Growth Model
+- 5.20: Random Intercept Cross-Lagged Panel Model (RI-CLPM)
+- 5.21: Instrumental Variable (2SLS) Regression
 
 ## CHAPTER 6: MULTILEVEL MODEL ANALYSIS EXAMPLES
 
