@@ -1,0 +1,13 @@
+DATA: data29.dat;
+VARIABLES: level2id y_i time_i;
+CLUSTERID: level2id;
+SPLINE: bend = tprs(time_i, 8);
+FIXED: time_i;
+MODEL:
+  y_i ~ time_i bend1@g1 bend2@g2 bend3@g3 bend4@g4 bend5@g5 bend6@g6 bend7@g7 bend8@g8 | time_i;
+PARAMETERS:
+  bendvar ~ invgamma(1, 0.05);
+  { j in 1:8 } : g[j] ~ normal(0, bendvar);
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;
