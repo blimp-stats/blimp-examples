@@ -1,0 +1,24 @@
+DATA: data36.dat;
+VARIABLES: level2id time_i y_i x_i d_j;
+MISSING: 999;
+CLUSTERID: level2id;
+TIMEID: time_i;
+DROPOUT: m_i = y_i (missing);
+LATENT: level2id = beta0_j beta1_j logvar_j;
+FIXED: time_i d_j;
+CENTER: groupmean = x_i;
+MODEL:
+  latent.variables:
+  beta0_j ~ 1 d_j;
+  beta1_j ~ 1 d_j;
+  logvar_j ~ 1;
+  beta0_j beta1_j logvar_j ~~ beta0_j beta1_j logvar_j;
+  location.scale.model:
+  y_i ~ 1@beta0_j x_i@beta1_j;
+  var(y_i) ~ 1@logvar_j;
+  missingness.model:
+  m_i ~ 1 d_j y_i y_i.lag | 1;
+  { t in 1:19 } : m_i ~ (time_i == [t]) (time_i == [t])*d_j;
+SEED: 90291;
+BURN: 75000;
+ITER: 75000;

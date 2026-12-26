@@ -1,0 +1,317 @@
+
+---------------------------------------------------------------------------
+
+                                   Blimp
+                                 4.1.0.b26
+
+             Blimp was developed with funding from Institute of
+           Education Sciences awards R305D150056 and R305D190002.
+
+            Craig K. Enders, P.I. Email: cenders@psych.ucla.edu
+           Brian T. Keller, Co-P.I. Email: btkeller@missouri.edu
+                 Han Du, Co-P.I. Email: hdu@psych.ucla.edu
+                 Roy Levy, Co-P.I. Email: roy.levy@asu.edu
+
+              Programming and Blimp Studio by Brian T. Keller
+
+                   There is no expressed license given.
+
+---------------------------------------------------------------------------
+
+
+ALGORITHMIC OPTIONS SPECIFIED:
+
+  Imputation method:                 Fully Bayesian model-based
+  MCMC algorithm:                    Full conditional Metropolis sampler with
+                                       Auto-Derived Conditional Distributions
+  Default Priors:
+    Multilevel covariance matrices:  Zero matrix, df = -(p + 1) (PRIOR2)
+    Outcome covariance matrices:     Zero matrix, df = -(p + 1) (PRIOR2)
+    Predictor model variances:       Unit sum of squares, df = 2 (XPRIOR1)
+  Chain Starting Values:             Random starting values
+
+
+  NOTE: For complete list of priors include 'pinfo' in the options.
+
+
+BURN-IN POTENTIAL SCALE REDUCTION (PSR) OUTPUT:
+
+  NOTE: Rank-normalized Rhat (Vehtari et al., 2021) is being used.
+        This applies rank normalization and chain folding for robust
+        convergence detection across all chains.
+
+  Comparing iterations across 4 chains     Highest Rhat   Parameter #  
+                          626 to 1250            1.097            42  
+                         1251 to 2500            1.131            42  
+                         1876 to 3750            1.054            28  
+                         2501 to 5000            1.022            53  
+                         3126 to 6250            1.022            54  
+                         3751 to 7500            1.016            53  
+                         4376 to 8750            1.021            24  
+                         5001 to 10000           1.013            24  
+                         5626 to 11250           1.015            54  
+                         6251 to 12500           1.017            24  
+                         6876 to 13750           1.012            24  
+                         7501 to 15000           1.015            24  
+                         8126 to 16250           1.012            54  
+                         8751 to 17500           1.015            54  
+                         9376 to 18750           1.014            24  
+                        10001 to 20000           1.010            54  
+                        10626 to 21250           1.013            54  
+                        11251 to 22500           1.010            54  
+                        11876 to 23750           1.013            54  
+                        12501 to 25000           1.017            54  
+
+
+DATA INFORMATION:
+
+  Time identifier:          time_i
+  Level-2 identifier:       level2id
+  Sample Size:              2500
+  Level-2 Clusters:         500
+  Missing Data Info:
+
+                      Pattern #:       1     2     3     4
+                          miss % --------------------------
+                      y_i = 14.8       -     -     M     M  
+                      m_i =  0.0       -     -     -     -  
+                   time_i =  0.0       -     -     -     -  
+                      d_j =  0.0       -     -     -     -  
+                 y_i.lag1 = 30.7       -     M     -     M  
+                                 --------------------------
+                                 %  60.8  24.4   8.5   6.3
+
+
+MODEL INFORMATION:
+
+  NUMBER OF PARAMETERS
+    Outcome Models:         21
+    Predictor Models:       0
+
+  PREDICTORS
+    Fixed variables:        time_i d_j
+
+  FACTORS
+    Level-2:                beta0_j beta1_j
+
+  MODELS
+
+   latent.variables:
+    [1]  beta0_j ~ Intercept d_j
+    [2]  beta1_j ~ Intercept d_j
+    [3]  beta0_j <-> beta1_j
+
+   growth.model:
+    [4]  y_i ~ beta0_j@1 time_i*beta1_j@1
+
+   missingness.model:
+    [5]  m_i ~ Intercept d_j y_i y_i.lag1 (time_i==1) (time_i==1)*d_j (time_i==2) 
+                 (time_i==2)*d_j (time_i==3) (time_i==3)*d_j 
+                 (time_i==4) (time_i==4)*d_j
+
+
+WARNING MESSAGES:
+
+  No warning messages.
+
+
+MODEL FIT:
+
+
+  INFORMATION CRITERIA
+
+    Marginal Likelihood
+      DIC2                  15894.055
+      WAIC                  17281.382
+
+    Conditional Likelihood
+      DIC2                  15326.843
+      WAIC                  16737.237
+
+
+IMPUTED DATA SUMMARIES:
+
+  NOTE: Imputed data summaries are averaged across 25000 data sets.
+
+
+Variables                              Mean     StdDev        25%        50%        75%        Min        Max 
+                                ------------------------------------------------------------------------------
+
+  beta0_j                             6.297      0.518      5.949      6.297      6.645      4.711      7.847 
+  beta1_j                            -1.093      0.526     -1.489     -1.125     -0.694     -2.489      0.330 
+  y_i                                 4.110      2.262      2.653      4.415      5.823     -4.746      9.197 
+  m_i                                 0.148      0.355      0.000      0.000      0.000      0.000      1.000 
+  time_i                              2.000      1.414      1.000      2.000      3.000      0.000      4.000 
+  d_j                                 0.546      0.498      0.000      1.000      1.000      0.000      1.000 
+
+                                ------------------------------------------------------------------------------
+
+
+
+CORRELATIONS AMONG RESIDUALS:
+
+  Summaries based on 25000 iterations using 4 chains.
+  NOTE: Estimate column based on posterior median.
+
+
+   Level-1:
+
+Correlations                       Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+
+  y_i, m_i                            0.005      0.028     -0.051      0.061      0.030      0.863  25712.677 
+
+                                ------------------------------------------------------------------------------
+
+
+   No residual correlations at Level-2.
+
+OUTCOME MODEL ESTIMATES:
+
+  Summaries based on 25000 iterations using 4 chains.
+  NOTE: Estimate column based on posterior median.
+
+  latent.variables block:
+
+Latent Variable:   beta0_j    
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       0.271      0.048      0.183      0.372        ---        ---    869.174 
+
+Coefficients:                   
+  Intercept                           6.283      0.056      6.171      6.392  12737.810      0.000   4108.385 
+  d_j                                 0.026      0.075     -0.120      0.174      0.120      0.729   4468.265 
+
+Standard Deviations:            
+  Residual SD                         0.521      0.047      0.428      0.610        ---        ---    836.041 
+
+Standardized Coefficients:      
+  d_j                                 0.025      0.072     -0.116      0.166      0.120      0.729   4281.019 
+
+Proportion Variance Explained   
+  by Coefficients                     0.003      0.008      0.000      0.029        ---        ---   7149.890 
+  by Residual Variation               0.997      0.008      0.971      1.000        ---        ---   7149.890 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Latent Variable:   beta1_j    
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       0.123      0.014      0.098      0.152        ---        ---   1524.352 
+
+Coefficients:                   
+  Intercept                          -0.661      0.030     -0.719     -0.601    479.116      0.000   4803.674 
+  d_j                                -0.792      0.041     -0.872     -0.712    376.583      0.000   5979.100 
+
+Standard Deviations:            
+  Residual SD                         0.350      0.020      0.313      0.390        ---        ---   1495.257 
+
+Standardized Coefficients:      
+  d_j                                -0.748      0.025     -0.794     -0.695    868.377      0.000   2107.278 
+
+Proportion Variance Explained   
+  by Coefficients                     0.560      0.038      0.483      0.631        ---        ---   2093.994 
+  by Residual Variation               0.440      0.038      0.369      0.517        ---        ---   2093.994 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Covariance Matrix: beta0_j beta1_j
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Covariances:                    
+  Cov(beta0_j,beta1_j)                0.048      0.019      0.010      0.083      6.414      0.011    904.804 
+
+Correlations:                   
+  Cor(beta0_j,beta1_j)                0.263      0.123      0.048      0.535      4.810      0.028    652.223 
+
+                                ------------------------------------------------------------------------------
+
+
+  growth.model block:
+
+Outcome Variable:  y_i        
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       0.634      0.026      0.585      0.689        ---        ---   2283.579 
+
+Coefficients:                   
+  beta0_j                           @ 1.000        ---        ---        ---        ---        ---        --- 
+  time_i*beta1_j                    @ 1.000        ---        ---        ---        ---        ---        --- 
+
+Standard Deviations:            
+  Residual SD                         0.796      0.017      0.765      0.830        ---        ---   2291.898 
+
+Standardized Coefficients:      
+  time_i*beta1_j                      0.930      0.003      0.923      0.936  79668.296      0.000   1653.402 
+
+Proportion Variance Explained   
+  by Coefficients                     0.865      0.006      0.852      0.876        ---        ---   1654.841 
+  by Residual Variation               0.135      0.006      0.124      0.148        ---        ---   1654.841 
+
+                                ------------------------------------------------------------------------------
+
+
+  missingness.model block:
+
+Outcome Variable:  m_i        
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  L2 : Var(Intercept)                 0.496      0.127      0.285      0.780        ---        ---    248.140 
+  Residual Var.                       1.000      0.000      1.000      1.000        ---        ---        --- 
+
+Coefficients:                   
+  Intercept                          -4.357      0.395     -5.155     -3.606    122.294      0.000    867.333 
+  d_j                                 0.579      0.238      0.128      1.062      6.013      0.014   1519.561 
+  y_i                                 0.026      0.081     -0.138      0.181      0.095      0.758    300.756 
+  y_i.lag1                            0.449      0.071      0.316      0.594     40.481      0.000    311.057 
+  (time_i==1)                        -1.121      0.295     -1.729     -0.563     14.585      0.000    848.843 
+  (time_i==1)*d_j                     0.146      0.347     -0.537      0.818      0.169      0.681   1478.928 
+  (time_i==2)                         0.406      0.221     -0.031      0.830      3.346      0.067   1552.150 
+  (time_i==2)*d_j                     0.076      0.301     -0.530      0.650      0.058      0.810   1181.155 
+  (time_i==3)                         0.471      0.231      0.007      0.918      4.117      0.042   1535.579 
+  (time_i==3)*d_j                     0.709      0.311      0.089      1.309      5.133      0.023   1374.358 
+  (time_i==4)                         0.975      0.234      0.517      1.433     17.297      0.000   1402.660 
+  (time_i==4)*d_j                     0.874      0.330      0.228      1.521      7.027      0.008   1029.365 
+
+Thresholds:                     
+  Tau 1                               0.000      0.000      0.000      0.000        ---        ---        --- 
+
+Standard Deviations:            
+  L2 : SD(Intercept)                  0.704      0.089      0.533      0.883        ---        ---    252.706 
+  Residual SD                         1.000      0.000      1.000      1.000        ---        ---        --- 
+
+Standardized Coefficients:      
+  d_j                                 0.195      0.078      0.043      0.347      6.311      0.012   2003.911 
+  y_i                                 0.039      0.124     -0.200      0.284      0.110      0.740    299.805 
+  y_i.lag1                            0.591      0.071      0.442      0.721     68.332      0.000    405.125 
+  (time_i==1)                        -0.302      0.075     -0.448     -0.157     16.429      0.000   1247.052 
+  (time_i==1)*d_j                     0.031      0.073     -0.111      0.172      0.173      0.677   1442.716 
+  (time_i==2)                         0.110      0.060     -0.008      0.227      3.312      0.069   1290.403 
+  (time_i==2)*d_j                     0.016      0.063     -0.109      0.139      0.063      0.802   1138.811 
+  (time_i==3)                         0.127      0.063      0.002      0.249      4.058      0.044   1231.361 
+  (time_i==3)*d_j                     0.149      0.066      0.018      0.277      5.037      0.025   1015.887 
+  (time_i==4)                         0.263      0.064      0.137      0.387     16.854      0.000    988.104 
+  (time_i==4)*d_j                     0.184      0.070      0.047      0.322      6.859      0.009    721.765 
+
+Proportion Variance Explained   
+  by Coefficients                     0.318      0.036      0.247      0.391        ---        ---    800.520 
+  by Level-2 Random Intercepts        0.225      0.040      0.148      0.305        ---        ---    333.758 
+  by Level-1 Residual Variation       0.454      0.045      0.370      0.547        ---        ---    247.413 
+
+                                ------------------------------------------------------------------------------
+
+
+

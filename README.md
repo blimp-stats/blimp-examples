@@ -90,8 +90,14 @@
 - 7.6: Mediation Analysis With a Selection Model  
 - 7.7: Two-Level Hedeker-Gibbons Pattern Mixture Growth Model  
 - 7.8: Selection Model for a Two-Level Regression With Random Coefficients  
-- 7.9: Two-Level Shared Parameter Growth Curve Model
-- 7.10: Two-Level Diggle–Kenward Growth Curve Model  
+- 7.9: Two-Level Shared Parameter (Wu–Carroll) Growth Model With Dropout  
+- 7.10: Two-Level Diggle–Kenward Growth Model With Dropout  
+- 7.11: Two-Level Shared Parameter Growth Model With Intermittent Missingness  
+- 7.12: Two-Level Diggle–Kenward Growth Model With Intermittent Missingness  
+- 7.13: Two-Level Shared Parameter Model for Intensive Data With Dropout  
+- 7.14: Two-Level Diggle–Kenward Model for Intensive Data With Dropout  
+- 7.15: Two-Level Shared Parameter Model for Intensive Data With Intermittent Missingness  
+- 7.16: Two-Level Diggle–Kenward Model for Intensive Data With Intermittent Missingness  
 
 
 ## CHAPTER 10: MONTE CARLO STUDIES IN BLIMP
