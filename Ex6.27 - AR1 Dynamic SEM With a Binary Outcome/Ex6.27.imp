@@ -1,0 +1,17 @@
+DATA: mcneish_etal_2024_binary.dat;
+VARIABLES: level2id time y_i;
+ORDINAL: y_i;
+CLUSTERID: level2id;
+TIMEID: time;
+LATENT: level2id = ymean_j phi_j;
+MODEL:
+  ylag_c = y_i.lag - ymean_j;
+  level2.models:
+  1 -> ymean_j phi_j;
+  ymean_j ~~ phi_j;
+  level1.models:
+  y_i ~ 1@ymean_j ylag_c@phi_j;
+SIMPLE: ylag_c | phi_j@quantile;
+SEED: 90291;
+BURN: 100000;
+ITER: 100000;

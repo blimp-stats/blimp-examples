@@ -1,0 +1,20 @@
+DATA: mcneish_etal_2024_covariate.dat;
+VARIABLES: level2id time y_i x_i;
+MISSING: 999;
+ORDINAL: y_i;
+CLUSTERID: level2id;
+TIMEID: time;
+LATENT: level2id = ymean_j phi_j;
+MODEL:
+  day = time - 1;
+  lag_yhat = ymean_j + (time - 2)*b_day;
+  lag_yres = ifelse(time <= 1, 0, y_i.lag - lag_yhat);
+  level2.models:
+  1 -> ymean_j phi_j;
+  ymean_j ~~ phi_j;
+  level1.models:
+  y_i ~ 1@ymean_j lag_yres@phi_j day@b_day;
+SIMPLE: lag_yres | phi_j@quantile;
+SEED: 90291;
+BURN: 75000;
+ITER: 75000;

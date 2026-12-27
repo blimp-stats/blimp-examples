@@ -1,0 +1,23 @@
+DATA: mcneish_etal_2024_covariate.dat;
+VARIABLES: level2id time y_i x_i;
+MISSING: 999;
+ORDINAL: y_i;
+CLUSTERID: level2id;
+TIMEID: time;
+LATENT: level2id = ymean_j xmean_j phi_j beta_j;
+MODEL:
+  ylag_c = y_i.lag - ymean_j;
+  x_c = x_i - xmean_j;
+  level2.models:
+  1 -> xmean_j phi_j beta_j;
+  ymean_j ~ 1 xmean_j;
+  ymean_j phi_j beta_j ~~ ymean_j phi_j beta_j;
+  level1.models:
+  x_i ~ 1@xmean_j;
+  y_i ~ 1@ymean_j ylag_c@phi_j x_c@beta_j;
+SIMPLE:
+  ylag_c | phi_j@quantile;
+  x_c | beta_j@quantile;
+SEED: 90291;
+BURN: 50000;
+ITER: 50000;

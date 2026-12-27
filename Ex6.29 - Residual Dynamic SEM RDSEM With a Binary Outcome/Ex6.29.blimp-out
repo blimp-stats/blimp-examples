@@ -1,0 +1,269 @@
+
+---------------------------------------------------------------------------
+
+                                   Blimp
+                                 4.1.0.b26
+
+             Blimp was developed with funding from Institute of
+           Education Sciences awards R305D150056 and R305D190002.
+
+            Craig K. Enders, P.I. Email: cenders@psych.ucla.edu
+           Brian T. Keller, Co-P.I. Email: btkeller@missouri.edu
+                 Han Du, Co-P.I. Email: hdu@psych.ucla.edu
+                 Roy Levy, Co-P.I. Email: roy.levy@asu.edu
+
+              Programming and Blimp Studio by Brian T. Keller
+
+                   There is no expressed license given.
+
+---------------------------------------------------------------------------
+
+
+ALGORITHMIC OPTIONS SPECIFIED:
+
+  Imputation method:                 Fully Bayesian model-based
+  MCMC algorithm:                    Full conditional Metropolis sampler with
+                                       Auto-Derived Conditional Distributions
+  Default Priors:
+    Multilevel covariance matrices:  Zero matrix, df = -(p + 1) (PRIOR2)
+    Outcome covariance matrices:     Zero matrix, df = -(p + 1) (PRIOR2)
+    Predictor model variances:       Unit sum of squares, df = 2 (XPRIOR1)
+  Chain Starting Values:             Random starting values
+
+
+  NOTE: The default prior for regression coefficients 
+        in categorical models is 'normal( 0.0, 5.0)'
+
+  NOTE: For complete list of priors include 'pinfo' in the options.
+
+
+BURN-IN POTENTIAL SCALE REDUCTION (PSR) OUTPUT:
+
+  NOTE: Rank-normalized Rhat (Vehtari et al., 2021) is being used.
+        This applies rank normalization and chain folding for robust
+        convergence detection across all chains.
+
+  Comparing iterations across 4 chains     Highest Rhat   Parameter #  
+                         1876 to 3750            1.419            19  
+                         3751 to 7500            1.890            21  
+                         5626 to 11250           1.632            22  
+                         7501 to 15000           1.418            19  
+                         9376 to 18750           1.851            21  
+                        11251 to 22500           1.466            21  
+                        13126 to 26250           1.758            21  
+                        15001 to 30000           1.682            19  
+                        16876 to 33750           1.807            19  
+                        18751 to 37500           1.954            19  
+                        20626 to 41250           2.112            19  
+                        22501 to 45000           2.076            19  
+                        24376 to 48750           1.834            19  
+                        26251 to 52500           1.804            19  
+                        28126 to 56250           1.877            19  
+                        30001 to 60000           2.035            19  
+                        31876 to 63750           1.962            19  
+                        33751 to 67500           1.909            19  
+                        35626 to 71250           1.778            19  
+                        37501 to 75000           1.729            19  
+
+
+DATA INFORMATION:
+
+  Time identifier:          time
+  Level-2 identifier:       level2id
+  Sample Size:              1399
+  Level-2 Clusters:         50
+  Missing Data Info:
+
+                      Pattern #:       1     2     3
+                          miss % --------------------
+                      y_i =  0.1       -     -     M  
+                     time =  0.0       -     -     -  
+                 y_i.lag1 =  3.6       -     M     -  
+                                 --------------------
+                                 %  96.4   3.6   0.1
+
+
+MODEL INFORMATION:
+
+  NUMBER OF PARAMETERS
+    Outcome Models:         6
+    Predictor Models:       0
+
+  PREDICTORS
+    Fixed variables:        time
+
+  FACTORS
+    Level-2:                ymean_j phi_j
+
+  DEFINED VARIABLES
+    [1]  day = time - 1 
+    [2]  lag_yhat = ymean_j + (time - 2)*b_day 
+    [3]  lag_yres = ifelse(time <= 1, 0, y_i.lag - lag_yhat) 
+
+  MODELS
+
+   level2.models:
+    [1]  phi_j ~ Intercept
+    [2]  ymean_j ~ Intercept
+    [3]  phi_j <-> ymean_j
+
+   level1.models:
+    [4]  y_i ~ ymean_j@1 (lag_yres)*phi_j@1 day@b_day
+
+
+WARNING MESSAGES:
+
+  No warning messages.
+
+
+MODEL FIT:
+
+
+  INFORMATION CRITERIA
+
+    Conditional Likelihood
+      DIC2                  4628.166
+      WAIC                  5185.498
+
+
+IMPUTED DATA SUMMARIES:
+
+  NOTE: Imputed data summaries are averaged across 75000 data sets.
+
+
+Variables                              Mean     StdDev        25%        50%        75%        Min        Max 
+                                ------------------------------------------------------------------------------
+
+  phi_j                               0.274      0.457     -0.057      0.265      0.615     -0.684      1.160 
+  ymean_j                             1.412      1.087      0.683      1.454      2.116     -0.996      3.904 
+  y_i                                 0.774      0.418      1.000      1.000      1.000      0.000      1.000 
+  time                               14.490      8.075      7.250     14.000     21.000      1.000     28.000 
+  day                                13.490      8.075      6.250     13.000     20.000      0.000     27.000 
+  lag_yhat                            1.227      1.086      0.493      1.267      1.939     -1.388      3.923 
+  lag_yres                           -0.005      3.506     -0.784      0.001      0.788    -35.843     32.981 
+
+                                ------------------------------------------------------------------------------
+
+
+
+CORRELATIONS AMONG RESIDUALS:
+
+  No residual correlations.
+
+
+
+OUTCOME MODEL ESTIMATES:
+
+  Summaries based on 75000 iterations using 4 chains.
+  NOTE: Estimate column based on posterior median.
+
+  level2.models block:
+
+Latent Variable:   phi_j      
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       0.231      0.080      0.114      0.425        ---        ---   1120.968 
+
+Coefficients:                   
+  Intercept                           0.275      0.115      0.043      0.492      5.683      0.017    326.477 
+
+Standard Deviations:            
+  Residual SD                         0.481      0.080      0.337      0.652        ---        ---    964.266 
+
+Proportion Variance Explained   
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Latent Variable:   ymean_j    
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       1.290      0.510      0.628      2.602        ---        ---    722.859 
+
+Coefficients:                   
+  Intercept                           1.408      0.223      0.988      1.869     40.004      0.000   3058.032 
+
+Standard Deviations:            
+  Residual SD                         1.136      0.210      0.793      1.613        ---        ---    718.999 
+
+Proportion Variance Explained   
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Covariance Matrix: phi_j ymean_j
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Covariances:                    
+  Cov(phi_j,ymean_j)                 -0.207      0.186     -0.636      0.100      1.427      0.232    551.230 
+
+Correlations:                   
+  Cor(phi_j,ymean_j)                 -0.401      0.265     -0.808      0.206      1.976      0.160    432.012 
+
+                                ------------------------------------------------------------------------------
+
+
+  level1.models block:
+
+Outcome Variable:  y_i        
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       1.000      0.000      1.000      1.000        ---        ---        --- 
+
+Coefficients:                   
+  ymean_j                           @ 1.000        ---        ---        ---        ---        ---        --- 
+  (lag_yres)*phi_j                  @ 1.000        ---        ---        ---        ---        ---        --- 
+  day                                -0.015      0.009     -0.032      0.002      2.935      0.087   1306.179 
+
+Thresholds:                     
+  Tau 1                               0.000      0.000      0.000      0.000        ---        ---        --- 
+
+Standard Deviations:            
+  Residual SD                         1.000      0.000      1.000      1.000        ---        ---        --- 
+
+Standardized Coefficients:      
+  (lag_yres)*phi_j                    0.967      0.103      0.617      0.991     78.999      0.000      7.865 
+  day                                -0.030      0.034     -0.132      0.005      1.302      0.254     14.671 
+
+Proportion Variance Explained   
+  by Coefficients                     0.936      0.164      0.399      0.984        ---        ---      7.363 
+  by Residual Variation               0.064      0.164      0.016      0.601        ---        ---      7.363 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Conditional Effects                Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+  lag_yres | phi_j @ Q84                                                                                      
+    Intercept                         1.411      0.149      1.125      1.708     89.855      0.000   1531.141 
+    Slope                             0.777      0.095      0.577      0.943     66.385      0.000     58.615 
+                                                                                                              
+  lag_yres | phi_j @ Q50                                                                                      
+    Intercept                         1.411      0.149      1.125      1.708     89.855      0.000   1531.141 
+    Slope                             0.266      0.113      0.040      0.480      5.458      0.019    190.901 
+                                                                                                              
+  lag_yres | phi_j @ Q16                                                                                      
+    Intercept                         1.411      0.149      1.125      1.708     89.855      0.000   1531.141 
+    Slope                            -0.203      0.145     -0.477      0.086      1.920      0.166   1395.545 
+                                                                                                              
+                                ------------------------------------------------------------------------------
+
+                                NOTE: Intercepts are computed by setting all predictors
+                                      not involved in the conditional effect to zero.
+
+
+

@@ -2,7 +2,7 @@
 ---------------------------------------------------------------------------
 
                                    Blimp
-                                   4.0.3
+                                 4.1.0.b26
 
              Blimp was developed with funding from Institute of
            Education Sciences awards R305D150056 and R305D190002.
@@ -41,26 +41,26 @@ BURN-IN POTENTIAL SCALE REDUCTION (PSR) OUTPUT:
         convergence detection across all chains.
 
   Comparing iterations across 4 chains     Highest Rhat   Parameter #  
-                          501 to 1000            1.200            11  
-                         1001 to 2000            1.072            11  
-                         1501 to 3000            1.027            11  
-                         2001 to 4000            1.030            11  
-                         2501 to 5000            1.049            11  
-                         3001 to 6000            1.039            11  
-                         3501 to 7000            1.068            11  
-                         4001 to 8000            1.019            11  
-                         4501 to 9000            1.044            11  
-                         5001 to 10000           1.033            11  
-                         5501 to 11000           1.013            11  
-                         6001 to 12000           1.014            11  
+                          501 to 1000            1.211            11  
+                         1001 to 2000            1.094            11  
+                         1501 to 3000            1.032            11  
+                         2001 to 4000            1.037            11  
+                         2501 to 5000            1.016            11  
+                         3001 to 6000            1.062            11  
+                         3501 to 7000            1.042            11  
+                         4001 to 8000            1.027            11  
+                         4501 to 9000            1.056            11  
+                         5001 to 10000           1.038            11  
+                         5501 to 11000           1.014            11  
+                         6001 to 12000           1.013            11  
                          6501 to 13000           1.015            11  
-                         7001 to 14000           1.029            11  
-                         7501 to 15000           1.033            11  
-                         8001 to 16000           1.033            11  
-                         8501 to 17000           1.015            11  
-                         9001 to 18000           1.009            11  
-                         9501 to 19000           1.015            11  
-                        10001 to 20000           1.015            11  
+                         7001 to 14000           1.023            11  
+                         7501 to 15000           1.027            11  
+                         8001 to 16000           1.024            11  
+                         8501 to 17000           1.012            11  
+                         9001 to 18000           1.008            11  
+                         9501 to 19000           1.018            11  
+                        10001 to 20000           1.012            11  
 
 
 DATA INFORMATION:
@@ -89,6 +89,9 @@ MODEL INFORMATION:
   FACTORS
     Level-2:                xmean_j ymean_j phi_j beta_j
 
+  DEFINED VARIABLES
+    [1]  ylag_c = y_i.lag - ymean_j 
+
   MODELS
 
    level2.models:
@@ -99,7 +102,7 @@ MODEL INFORMATION:
 
    level1.models:
     [5]  x_i ~ xmean_j@1
-    [6]  y_i ~ ymean_j@1 (y_i.lag1-ymean_j)*phi_j@1 (x_i-xmean_j)*beta_j@1
+    [6]  y_i ~ ymean_j@1 (ylag_c)*phi_j@1 (x_i-xmean_j)*beta_j@1
 
 
 WARNING MESSAGES:
@@ -113,8 +116,8 @@ MODEL FIT:
   INFORMATION CRITERIA
 
     Conditional Likelihood
-      DIC2                  29197.107
-      WAIC                  29318.854
+      DIC2                  29196.099
+      WAIC                  29335.928
 
 
 IMPUTED DATA SUMMARIES:
@@ -125,12 +128,13 @@ IMPUTED DATA SUMMARIES:
 Variables                              Mean     StdDev        25%        50%        75%        Min        Max 
                                 ------------------------------------------------------------------------------
 
-  beta_j                              0.791      0.871      0.242      0.698      1.355     -1.573      2.881 
-  phi_j                               0.211      0.137      0.116      0.207      0.305     -0.113      0.555 
-  xmean_j                             0.008      0.040     -0.019      0.008      0.034     -0.092      0.108 
-  ymean_j                            -0.002      0.764     -0.514     -0.076      0.501     -1.717      1.811 
+  beta_j                              0.791      0.871      0.242      0.698      1.354     -1.571      2.881 
+  phi_j                               0.211      0.137      0.116      0.207      0.305     -0.113      0.554 
+  xmean_j                             0.008      0.042     -0.021      0.008      0.036     -0.097      0.113 
+  ymean_j                            -0.002      0.764     -0.513     -0.076      0.502     -1.718      1.811 
   x_i                                 0.013      1.000     -0.642      0.015      0.679     -3.567      3.701 
   y_i                                 0.008      1.809     -1.128     -0.063      1.089    -10.624      8.448 
+  ylag_c                              0.007      1.640     -0.933     -0.011      0.928    -10.426      7.962 
 
                                 ------------------------------------------------------------------------------
 
@@ -147,7 +151,7 @@ CORRELATIONS AMONG RESIDUALS:
 Correlations                       Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 
-  x_i, y_i                            0.000      0.020     -0.039      0.039      0.000      0.997  19821.991 
+  x_i, y_i                            0.000      0.020     -0.039      0.039      0.000      0.994  19894.608 
 
                                 ------------------------------------------------------------------------------
 
@@ -158,12 +162,12 @@ Correlations                       Estimate     StdDev       2.5%      97.5%    
 Correlations                       Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 
-  beta_j, phi_j                       0.168      0.117     -0.070      0.388      2.002      0.157  18387.567 
-  beta_j, xmean_j                    -0.020      0.141     -0.292      0.255      0.020      0.888  16266.054 
-  beta_j, ymean_j                     0.102      0.110     -0.116      0.311      0.842      0.359  10573.229 
-  phi_j, xmean_j                     -0.014      0.142     -0.291      0.264      0.010      0.918  17720.263 
-  phi_j, ymean_j                      0.291      0.117      0.050      0.503      6.058      0.014  18373.238 
-  xmean_j, ymean_j                   -0.003      0.141     -0.279      0.264      0.001      0.979  18548.674 
+  beta_j, phi_j                       0.168      0.117     -0.069      0.388      2.006      0.157  18465.605 
+  beta_j, xmean_j                    -0.021      0.140     -0.291      0.254      0.022      0.883  17441.482 
+  beta_j, ymean_j                     0.103      0.110     -0.116      0.312      0.848      0.357  11223.343 
+  phi_j, xmean_j                     -0.015      0.142     -0.291      0.263      0.010      0.919  18717.300 
+  phi_j, ymean_j                      0.290      0.116      0.050      0.503      6.101      0.014  18852.475 
+  xmean_j, ymean_j                   -0.003      0.140     -0.279      0.267      0.001      0.981  18414.918 
 
                                 ------------------------------------------------------------------------------
 
@@ -181,17 +185,17 @@ Latent Variable:   beta_j
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 Variances:                      
-  Residual Var.                       0.780      0.119      0.592      1.055        ---        ---  17946.047 
+  Residual Var.                       0.780      0.119      0.592      1.053        ---        ---  17719.389 
 
 Coefficients:                   
-  Intercept                           0.792      0.089      0.616      0.964     78.336      0.000  18340.103 
+  Intercept                           0.791      0.090      0.615      0.964     77.682      0.000  18092.070 
 
 Standard Deviations:            
-  Residual SD                         0.883      0.066      0.769      1.027        ---        ---  17880.273 
+  Residual SD                         0.883      0.066      0.769      1.026        ---        ---  17667.908 
 
 Proportion Variance Explained   
-  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        nan 
-  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        nan 
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
 
                                 ------------------------------------------------------------------------------
 
@@ -202,17 +206,17 @@ Latent Variable:   phi_j
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 Variances:                      
-  Residual Var.                       0.019      0.004      0.012      0.029        ---        ---   5566.168 
+  Residual Var.                       0.019      0.004      0.012      0.029        ---        ---   5359.827 
 
 Coefficients:                   
-  Intercept                           0.211      0.018      0.175      0.247    132.318      0.000   7766.886 
+  Intercept                           0.211      0.018      0.175      0.247    132.598      0.000   7917.617 
 
 Standard Deviations:            
-  Residual SD                         0.138      0.015      0.111      0.171        ---        ---   5462.084 
+  Residual SD                         0.138      0.015      0.111      0.171        ---        ---   5243.004 
 
 Proportion Variance Explained   
-  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        nan 
-  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        nan 
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
 
                                 ------------------------------------------------------------------------------
 
@@ -223,17 +227,17 @@ Latent Variable:   xmean_j
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 Variances:                      
-  Residual Var.                       0.002      0.002      0.000      0.007        ---        ---    189.855 
+  Residual Var.                       0.002      0.002      0.000      0.007        ---        ---    229.425 
 
 Coefficients:                   
-  Intercept                           0.008      0.014     -0.020      0.037      0.283      0.595    473.406 
+  Intercept                           0.007      0.015     -0.021      0.038      0.266      0.606    546.371 
 
 Standard Deviations:            
-  Residual SD                         0.039      0.020      0.008      0.083        ---        ---    151.385 
+  Residual SD                         0.042      0.020      0.009      0.084        ---        ---    175.698 
 
 Proportion Variance Explained   
-  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        nan 
-  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        nan 
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
 
                                 ------------------------------------------------------------------------------
 
@@ -244,17 +248,17 @@ Latent Variable:   ymean_j
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 Variances:                      
-  Residual Var.                       0.601      0.095      0.447      0.817        ---        ---  14492.200 
+  Residual Var.                       0.600      0.096      0.446      0.817        ---        ---  14168.799 
 
 Coefficients:                   
-  Intercept                          -0.003      0.082     -0.162      0.159      0.001      0.973  11416.344 
+  Intercept                          -0.003      0.082     -0.162      0.161      0.001      0.975  10048.174 
 
 Standard Deviations:            
-  Residual SD                         0.775      0.060      0.669      0.904        ---        ---  14376.157 
+  Residual SD                         0.774      0.061      0.668      0.904        ---        ---  14071.933 
 
 Proportion Variance Explained   
-  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        nan 
-  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        nan 
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
 
                                 ------------------------------------------------------------------------------
 
@@ -266,17 +270,17 @@ Outcome Variable:  x_i
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 Variances:                      
-  Residual Var.                       1.000      0.020      0.962      1.040        ---        ---  19544.424 
+  Residual Var.                       1.000      0.020      0.961      1.040        ---        ---  19872.014 
 
 Coefficients:                   
   xmean_j                           @ 1.000        ---        ---        ---        ---        ---        --- 
 
 Standard Deviations:            
-  Residual SD                         1.000      0.010      0.981      1.020        ---        ---  19547.698 
+  Residual SD                         1.000      0.010      0.981      1.020        ---        ---  19874.931 
 
 Proportion Variance Explained   
-  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        nan 
-  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        nan 
+  by Coefficients                     0.000      0.000      0.000      0.000        ---        ---        --- 
+  by Residual Variation               1.000      0.000      1.000      1.000        ---        ---        --- 
 
                                 ------------------------------------------------------------------------------
 
@@ -287,25 +291,46 @@ Outcome Variable:  y_i
 Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
                                 ------------------------------------------------------------------------------
 Variances:                      
-  Residual Var.                       1.137      0.023      1.092      1.184        ---        ---  17624.043 
+  Residual Var.                       1.137      0.024      1.092      1.184        ---        ---  17866.113 
 
 Coefficients:                   
   ymean_j                           @ 1.000        ---        ---        ---        ---        ---        --- 
-  (y_i.lag1-ymean_j)*phi_j          @ 1.000        ---        ---        ---        ---        ---        --- 
+  (ylag_c)*phi_j                    @ 1.000        ---        ---        ---        ---        ---        --- 
   (x_i-xmean_j)*beta_j              @ 1.000        ---        ---        ---        ---        ---        --- 
 
 Standard Deviations:            
-  Residual SD                         1.066      0.011      1.045      1.088        ---        ---  17624.353 
+  Residual SD                         1.066      0.011      1.045      1.088        ---        ---  17862.479 
 
 Standardized Coefficients:      
-  (y_i.lag1-ymean_j)*phi_j            0.288      0.009      0.270      0.307    921.409      0.000   9295.474 
-  (x_i-xmean_j)*beta_j                0.710      0.006      0.698      0.721  13667.770      0.000  16287.380 
+  (ylag_c)*phi_j                      0.288      0.009      0.270      0.307    922.401      0.000   9299.454 
+  (x_i-xmean_j)*beta_j                0.710      0.006      0.698      0.722  13485.570      0.000  16212.342 
 
 Proportion Variance Explained   
-  by Coefficients                     0.576      0.008      0.560      0.592        ---        ---  15177.699 
-  by Residual Variation               0.424      0.008      0.408      0.440        ---        ---  15177.699 
+  by Coefficients                     0.576      0.008      0.560      0.592        ---        ---  14951.326 
+  by Residual Variation               0.424      0.008      0.408      0.440        ---        ---  14951.326 
 
                                 ------------------------------------------------------------------------------
+
+
+
+Conditional Effects                Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+  ylag_c | phi_j @ Q84                                                                                        
+    Intercept                        -0.002      0.026     -0.053      0.049      0.004      0.951   1475.688 
+    Slope                             0.352      0.019      0.316      0.390    356.123      0.000   9436.990 
+                                                                                                              
+  ylag_c | phi_j @ Q50                                                                                        
+    Intercept                        -0.002      0.026     -0.053      0.049      0.004      0.951   1475.688 
+    Slope                             0.207      0.016      0.176      0.237    176.579      0.000   9961.314 
+                                                                                                              
+  ylag_c | phi_j @ Q16                                                                                        
+    Intercept                        -0.002      0.026     -0.053      0.049      0.004      0.951   1475.688 
+    Slope                             0.075      0.021      0.033      0.115     12.435      0.000   6728.383 
+                                                                                                              
+                                ------------------------------------------------------------------------------
+
+                                NOTE: Intercepts are computed by setting all predictors
+                                      not involved in the conditional effect to zero.
 
 
 

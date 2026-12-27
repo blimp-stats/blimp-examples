@@ -12,6 +12,7 @@ MODEL:
   level1.models:
   x_i ~ 1@xmean_j;
   y_i ~ 1@ymean_j lag_yres@phi_j (x_i - xmean_j)@beta_1j time@beta_2j;
+SIMPLE: lag_yres | phi_j@quantile;
 SEED: 90291;
 BURN: 10000;
 ITER: 10000;

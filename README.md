@@ -81,8 +81,12 @@
 - 6.24: Residual (Detrended) Dynamic SEM (RDSEM)
 - 6.25: AR(1) Dynamic SEM With Within-Person Moderation of the Lagged Effect
 - 6.26: Location–Scale AR(1) Dynamic SEM With Intraindividual Variation as a Moderator
-- 6.27: Random Effects Meta-Analysis With Known Variances 
-- 6.28: Sigmoid Growth Model  
+- 6.27: AR(1) Dynamic SEM With a Binary Outcome
+- 6.28: AR(1) Dynamic SEM With a Binary Outcome and a Covariate
+- 6.29: Residual (Detrended) Dynamic SEM With a Binary Outcome
+- 6.30: AR(1) Dynamic SEM With an Ordinal Outcome and a Covariate
+- 6.31: Random Effects Meta-Analysis With Known Variances 
+- 6.32: Sigmoid Growth Model  
 
 ## CHAPTER 7: MISSING NOT AT RANDOM PROCESSES
 
