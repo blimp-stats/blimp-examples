@@ -125,7 +125,7 @@
 - 8.11: Lasso MNLFA With Continuous Indicators  
 - 8.12: Lasso MNLFA With Ordinal Indicators  
 - 8.13.1: Spike-and-Slab MNLFA With Continuous Indicators: Continuous Spike  
-- 8.13.2: Spike-and-Slab MNLFA With Continuous Indicators: Point Mass  
+- 8.13.2: Spike-and-Slab MNLFA With Continuous Indicators: Weights in the Measurement Model  
 - 8.14.1: Spike-and-Slab MNLFA With Binary Indicators: Probit Link  
 - 8.14.2: Spike-and-Slab MNLFA With Binary Indicators: Logit Link  
 - 8.15: Two-Level Spline Growth Model  
