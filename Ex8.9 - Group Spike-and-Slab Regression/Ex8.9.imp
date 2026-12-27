@@ -1,0 +1,22 @@
+DATA: data28.dat;
+VARIABLES: id y x1:x20;
+TRANSFORM: { i in 1:20 } : zx[i] = stand(x[i]);
+FIXED: zx1:zx20;
+MODEL:
+  { i in 1:20 } : y ~ zx[i]@b[i];
+  y@s2;
+PARAMETERS:
+  q ~ beta(1, 1);
+  lam ~ gamma(1, 1);
+  { g in A B C D } : d[g] ~ bernoulli(q);
+  { g in A B C D } : t[g] ~ gamma(3, 2/lam);
+  { i in 1:5 } : b[i] ~ normal(0, s2 * (dA*tA + (1-dA)*0.001));
+  { i in 6:10 } : b[i] ~ normal(0, s2 * (dB*tB + (1-dB)*0.001));
+  { i in 11:15 } : b[i] ~ normal(0, s2 * (dC*tC + (1-dC)*0.001));
+  { i in 16:20 } : b[i] ~ normal(0, s2 * (dD*tD + (1-dD)*0.001));
+  ngroup = dA + dB + dC + dD;
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;
+OUTPUT: mean median stddev quant95 wald pvalue n_eff;
+OPTIONS: pinfo;

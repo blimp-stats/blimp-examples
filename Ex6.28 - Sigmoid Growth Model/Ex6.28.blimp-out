@@ -1,0 +1,316 @@
+
+---------------------------------------------------------------------------
+
+                                   Blimp
+                                 4.1.0.b26
+
+             Blimp was developed with funding from Institute of
+           Education Sciences awards R305D150056 and R305D190002.
+
+            Craig K. Enders, P.I. Email: cenders@psych.ucla.edu
+           Brian T. Keller, Co-P.I. Email: btkeller@missouri.edu
+                 Han Du, Co-P.I. Email: hdu@psych.ucla.edu
+                 Roy Levy, Co-P.I. Email: roy.levy@asu.edu
+
+              Programming and Blimp Studio by Brian T. Keller
+
+                   There is no expressed license given.
+
+---------------------------------------------------------------------------
+
+
+ALGORITHMIC OPTIONS SPECIFIED:
+
+  Imputation method:                 Fully Bayesian model-based
+  MCMC algorithm:                    Full conditional Metropolis sampler with
+                                       Auto-Derived Conditional Distributions
+  Default Priors:
+    Multilevel covariance matrices:  Zero matrix, df = -(p + 1) (PRIOR2)
+    Outcome covariance matrices:     Zero matrix, df = -(p + 1) (PRIOR2)
+    Predictor model variances:       Unit sum of squares, df = 2 (XPRIOR1)
+  Chain Starting Values:             Random starting values
+
+
+  NOTE: For complete list of priors include 'pinfo' in the options.
+
+
+BURN-IN POTENTIAL SCALE REDUCTION (PSR) OUTPUT:
+
+  NOTE: Rank-normalized Rhat (Vehtari et al., 2021) is being used.
+        This applies rank normalization and chain folding for robust
+        convergence detection across all chains.
+
+  Comparing iterations across 4 chains     Highest Rhat   Parameter #  
+                          501 to 1000            1.208            26  
+                         1001 to 2000            1.075             1  
+                         1501 to 3000            1.044             1  
+                         2001 to 4000            1.043            26  
+                         2501 to 5000            1.045            26  
+                         3001 to 6000            1.028            26  
+                         3501 to 7000            1.027            26  
+                         4001 to 8000            1.027            26  
+                         4501 to 9000            1.028            26  
+                         5001 to 10000           1.024             9  
+                         5501 to 11000           1.022            26  
+                         6001 to 12000           1.021             9  
+                         6501 to 13000           1.016             9  
+                         7001 to 14000           1.014             9  
+                         7501 to 15000           1.015            26  
+                         8001 to 16000           1.020            26  
+                         8501 to 17000           1.012             9  
+                         9001 to 18000           1.010             1  
+                         9501 to 19000           1.006             9  
+                        10001 to 20000           1.007             1  
+
+
+METROPOLIS-HASTINGS ACCEPTANCE RATES:
+
+  Chain 1:
+
+    Variable                            Type    Probability   Target Value 
+    alpha_j                       latent imp          0.513          0.500 
+    lambda_j                      latent imp          0.507          0.500 
+    time_i                         parameter          0.480          0.500 
+
+  NOTE: Suppressing printing of 3 chains.
+        Use keyword 'tuneinfo' in options to override.
+
+
+DATA INFORMATION:
+
+  Level-2 identifier:       level2id
+  Sample Size:              2726
+  Level-2 Clusters:         500
+  Missing Data Info:
+
+                      Pattern #:       1     2
+                          miss % --------------
+                      y_i = 10.3       -     M  
+                   time_i =  0.0       -     -  
+                      d_j =  0.0       -     -  
+                                 --------------
+                                 %  89.7  10.3
+
+
+MODEL INFORMATION:
+
+  NUMBER OF PARAMETERS
+    Outcome Models:         9
+    Predictor Models:       4
+
+  PREDICTORS
+    Complete continuous:    time_i d_j
+
+  FACTORS
+    Level-2:                alpha_j lambda_j
+
+  CENTERED PREDICTORS
+    Grand Mean Centered:    time_i
+
+  DEFINED VARIABLES
+    [1]  nlfunc = (b1 - 1) * sigm(exp(alpha_j) * (time_i - lambda_j)) 
+
+  MODELS
+    [1]  alpha_j ~ Intercept@a_prior d_j
+    [2]  lambda_j ~ Intercept@l_prior d_j
+    [3]  y_i ~ Intercept@1 nlfunc@1
+    [4]  alpha_j <-> lambda_j
+
+  PRIORS SPECIFIED
+    [1]  a_prior ~ normal(- 0.5, 1)
+    [2]  l_prior ~ normal(0, 5)
+    [3]  b1 ~ normal(3.5, 1)
+
+
+WARNING MESSAGES:
+
+  WARNING: The influence statistics were not saved. They are only
+           available for single-level models with a continuous,
+           ordinal, or latent outcome.
+  WARNING: Excluding the following variables as predictors at the listed level.
+           Their latent cluster means will not be estimated at the listed level.
+  
+             Variable "time_i" excluded from level-2.
+  
+           These variables are orthogonal to all variables at that level
+           (e.g., because they lack variation at that level).
+
+
+MODEL FIT:
+
+
+  INFORMATION CRITERIA
+
+    Conditional Likelihood
+      DIC2                  3284.357
+      WAIC                  3803.832
+
+
+IMPUTED DATA SUMMARIES:
+
+  NOTE: Imputed data summaries are averaged across 20000 data sets.
+
+
+Variables                              Mean     StdDev        25%        50%        75%        Min        Max 
+                                ------------------------------------------------------------------------------
+
+  alpha_j                            -0.519      0.279     -0.709     -0.522     -0.331     -1.343      0.338 
+  lambda_j                            0.146      1.065     -0.539      0.169      0.869     -3.151      3.136 
+  y_i                                 2.224      0.734      1.648      2.181      2.785      0.366      4.118 
+  time_i                             12.297      1.966     10.600     12.180     13.750      9.000     17.970 
+  d_j                                 0.392      0.489      0.000      0.000      1.000      0.000      1.000 
+  nlfunc                              1.224      0.666      0.653      1.176      1.780      0.016      2.540 
+
+                                ------------------------------------------------------------------------------
+
+
+
+CORRELATIONS AMONG RESIDUALS:
+
+  No residual correlations.
+
+
+
+OUTCOME MODEL ESTIMATES:
+
+  Summaries based on 20000 iterations using 4 chains.
+  NOTE: Estimate column based on posterior median.
+
+
+Latent Variable:   alpha_j    
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       0.075      0.014      0.049      0.106        ---        ---    406.346 
+
+Coefficients:                   
+  Intercept                          -0.567      0.033     -0.632     -0.502    296.620      0.000    358.502 
+  d_j                                 0.122      0.043      0.039      0.207      8.144      0.004   1187.761 
+
+Standard Deviations:            
+  Residual SD                         0.274      0.026      0.221      0.325        ---        ---    396.377 
+
+Standardized Coefficients:      
+  d_j                                 0.213      0.073      0.069      0.352      8.600      0.003   1148.720 
+
+Proportion Variance Explained   
+  by Coefficients                     0.045      0.031      0.005      0.124        ---        ---   1131.891 
+  by Residual Variation               0.955      0.031      0.876      0.995        ---        ---   1131.891 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Latent Variable:   lambda_j   
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       1.034      0.089      0.876      1.223        ---        ---   2688.142 
+
+Coefficients:                   
+  Intercept                           0.411      0.102      0.214      0.615     16.309      0.000    288.274 
+  d_j                                -0.679      0.105     -0.886     -0.476     42.067      0.000   4441.874 
+
+Standard Deviations:            
+  Residual SD                         1.017      0.043      0.936      1.106        ---        ---   2686.107 
+
+Standardized Coefficients:      
+  d_j                                -0.311      0.045     -0.395     -0.220     48.272      0.000   4428.084 
+
+Proportion Variance Explained   
+  by Coefficients                     0.097      0.028      0.048      0.157        ---        ---   4389.599 
+  by Residual Variation               0.903      0.028      0.843      0.952        ---        ---   4389.599 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Outcome Variable:  y_i        
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Variances:                      
+  Residual Var.                       0.095      0.003      0.089      0.102        ---        ---   2047.334 
+
+Coefficients:                   
+  Intercept                         @ 1.000        ---        ---        ---        ---        ---        --- 
+  nlfunc                            @ 1.000        ---        ---        ---        ---        ---        --- 
+
+Standard Deviations:            
+  Residual SD                         0.309      0.006      0.298      0.320        ---        ---   2046.975 
+
+Standardized Coefficients:      
+  nlfunc                              0.907      0.004      0.900      0.914  66570.884      0.000   1624.604 
+
+Proportion Variance Explained   
+  by Coefficients                     0.823      0.006      0.810      0.835        ---        ---   1624.820 
+  by Residual Variation               0.177      0.006      0.165      0.190        ---        ---   1624.820 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Covariance Matrix: alpha_j lambda_j
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+Covariances:                    
+  Cov(alpha_j,lambda_j)              -0.006      0.025     -0.056      0.043      0.063      0.803   1058.150 
+
+Correlations:                   
+  Cor(alpha_j,lambda_j)              -0.022      0.090     -0.196      0.159      0.058      0.810   1043.583 
+
+                                ------------------------------------------------------------------------------
+
+
+
+Additional Parameters:
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+
+  a_prior                            -0.567      0.033     -0.632     -0.502    296.620      0.000    358.502 
+  l_prior                             0.411      0.102      0.214      0.615     16.309      0.000    288.274 
+  b1                                  3.545      0.040      3.473      3.631   7800.113      0.000    234.328 
+
+                                ------------------------------------------------------------------------------
+
+
+
+
+PREDICTOR MODEL ESTIMATES:
+
+  Summaries based on 20000 iterations using 4 chains.
+  NOTE: Estimate column based on posterior median.
+
+
+
+Complete predictor: time_i     
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+
+Grand Mean                           12.296      0.038     12.222     12.374  1.032e+05      0.000    522.206 
+
+Level 1:                                                                                                      
+  Residual Var.                       3.863      0.105      3.667      4.079        ---        ---  19532.627 
+                                                                                                              
+                                ------------------------------------------------------------------------------
+
+
+
+Complete predictor: d_j        
+
+Parameters                         Estimate     StdDev       2.5%      97.5%      ChiSq     PValue      N_Eff 
+                                ------------------------------------------------------------------------------
+
+Grand Mean                            0.392      0.022      0.349      0.435    316.977      0.000  19855.352 
+
+Level 2:                                                                                                      
+  Residual Var.                       0.240      0.015      0.213      0.273        ---        ---  20142.571 
+                                                                                                              
+                                ------------------------------------------------------------------------------
+
+

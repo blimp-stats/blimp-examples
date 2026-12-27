@@ -1,0 +1,26 @@
+DATA: PISA.dat;
+VARIABLES: y1:y6 x1:x14;
+TRANSFORM:
+  c1 = x1;
+  { j in 2:6 } : c[j] = stand(x[j]);
+  { j in 7:14 } : c[j] = x[j];
+CENTER: c1 c7:c14;
+FIXED: c1:c14;
+LATENT: latenty;
+MODEL:
+  latenty ~ 1@0 c1:c14;
+  var(latenty) ~ 1@0 c1:c14;
+  y1 ~ latenty@load_prior;
+  { k in 2:6 } : y[k] ~ latenty;
+  { k in 1:6, j in 1:14 } : y[k] ~ c[j]@d[k]i[j] c[j]*latenty@d[k]l[j];
+PARAMETERS:
+  load_prior ~ truncate(0, Inf);
+  { k in 1:6, j in 1:14 } : w[k]i[j] ~ beta(1, 1);
+  { k in 1:6, j in 1:14 } : v[k]i[j] ~ invgamma(9, 4);
+  { k in 1:6, j in 1:14 } : d[k]i[j] ~ normal(0, ((1-w[k]i[j])*0.005 + w[k]i[j]) * v[k]i[j]);
+  { k in 1:6, j in 1:14 } : w[k]l[j] ~ beta(1, 1);
+  { k in 1:6, j in 1:14 } : v[k]l[j] ~ invgamma(9, 4);
+  { k in 1:6, j in 1:14 } : d[k]l[j] ~ normal(0, ((1-w[k]l[j])*0.005 + w[k]l[j]) * v[k]l[j]);
+SEED: 90291;
+BURN: 20000;
+ITER: 20000;

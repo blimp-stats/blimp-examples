@@ -78,7 +78,11 @@
 - 6.21: Discrete-Time Survival Model
 - 6.22: AR(1) Dynamic SEM
 - 6.23: VAR(1) Dynamic SEM
-- 6.24: Random Effects Meta-Analysis With Known Variances 
+- 6.24: Residual (Detrended) Dynamic SEM (RDSEM)
+- 6.25: AR(1) Dynamic SEM With Within-Person Moderation of the Lagged Effect
+- 6.26: Location–Scale AR(1) Dynamic SEM With Intraindividual Variation as a Moderator
+- 6.27: Random Effects Meta-Analysis With Known Variances 
+- 6.28: Sigmoid Growth Model  
 
 ## CHAPTER 7: MISSING NOT AT RANDOM PROCESSES
 
@@ -99,6 +103,28 @@
 - 7.15: Two-Level Shared Parameter Model for Intensive Data With Intermittent Missingness  
 - 7.16: Two-Level Diggle–Kenward Model for Intensive Data With Intermittent Missingness  
 
+
+## CHAPTER 8: REGULARIZATION EXAMPLES
+
+- 8.1: Unpenalized Regression  
+- 8.3: Ridge Regression  
+- 8.4: Lasso Regression  
+- 8.5: Elastic Net Regression  
+- 8.6.1: Spike-and-Slab Regression: Continuous Spike  
+- 8.6.2: Spike-and-Slab Regression: Point Mass  
+- 8.7.1: Horseshoe Regression: Original Horseshoe  
+- 8.7.2: Horseshoe Regression: Regularized Horseshoe  
+- 8.8: Group Lasso Regression  
+- 8.9: Group Spike-and-Slab Regression  
+- 8.10.1: Group Horseshoe Regression: Grouped Horseshoe  
+- 8.10.2: Group Horseshoe Regression: Hierarchical Grouped Horseshoe  
+- 8.11: Lasso MNLFA With Continuous Indicators  
+- 8.12: Lasso MNLFA With Ordinal Indicators  
+- 8.13.1: Spike-and-Slab MNLFA With Continuous Indicators: Continuous Spike  
+- 8.13.2: Spike-and-Slab MNLFA With Continuous Indicators: Point Mass  
+- 8.14.1: Spike-and-Slab MNLFA With Binary Indicators: Probit Link  
+- 8.14.2: Spike-and-Slab MNLFA With Binary Indicators: Logit Link  
+- 8.15: Two-Level Spline Growth Model  
 
 ## CHAPTER 10: MONTE CARLO STUDIES IN BLIMP
 

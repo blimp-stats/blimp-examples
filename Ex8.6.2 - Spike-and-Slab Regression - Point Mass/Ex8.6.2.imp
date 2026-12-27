@@ -1,0 +1,19 @@
+DATA: data28.dat;
+VARIABLES: id y x1:x20;
+TRANSFORM: { i in 1:20 } : zx[i] = stand(x[i]);
+FIXED: zx1:zx20;
+MODEL:
+  { i in 1:20 } : xin[i] = incl[i]*zx[i];
+  { i in 1:20 } : y ~ xin[i]@slab[i];
+  y@s2;
+PARAMETERS:
+  q ~ beta(1, 1);
+  { i in 1:20 } : incl[i] ~ bernoulli(q);
+  { i in 1:20 } : slab[i] ~ normal(0, s2);
+  { i in 1:20 } : slope[i] = incl[i]*slab[i];
+  nincl = incl1:+:incl20;
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;
+OUTPUT: mean median stddev quant95 wald pvalue n_eff;
+OPTIONS: pinfo;

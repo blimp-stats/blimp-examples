@@ -1,0 +1,15 @@
+DATA: data28.dat;
+VARIABLES: id y x1:x20;
+TRANSFORM: { i in 1:20 } : zx[i] = stand(x[i]);
+FIXED: zx1:zx20;
+MODEL:
+  { i in 1:20 } : y ~ zx[i]@b[i];
+  y@s2;
+PARAMETERS:
+  lam ~ gamma(1, 1);
+  { i in 1:20 } : b[i] ~ normal(0, s2 / lam);
+  kap = 1 / (1 + 300 / lam);
+  meff = 20 * (1 - kap);
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;

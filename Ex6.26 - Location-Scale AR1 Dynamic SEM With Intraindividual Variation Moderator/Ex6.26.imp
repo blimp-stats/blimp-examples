@@ -1,0 +1,27 @@
+DATA: data37.dat;
+VARIABLES: level2id time y_i x_i;
+MISSING: 999;
+CLUSTERID: level2id;
+TIMEID: time;
+LATENT: level2id = ymean_j xmean_j phi_j beta_j logvar_yj logvar_xj;
+MODEL:
+  ylag_c = y_i.lag - ymean_j;
+  x_c = x_i - xmean_j;
+  logvar_xc = logvar_xj - logvar_xmean;
+  level2.models:
+  logvar_xj ~ 1@logvar_xmean;
+  1 -> ymean_j xmean_j phi_j logvar_yj;
+  ymean_j xmean_j phi_j logvar_yj logvar_xj ~~ ymean_j xmean_j phi_j logvar_yj logvar_xj;
+  beta_j ~ 1 logvar_xc;
+  beta_j ~~ ymean_j xmean_j phi_j logvar_yj;
+  level1.models:
+  x_i ~ 1@xmean_j;
+  y_i ~ 1@ymean_j ylag_c@phi_j x_c@beta_j;
+  variance.models:
+  var(y_i) ~ 1@logvar_yj;
+  var(x_i) ~ 1@logvar_xj;
+SIMPLE:
+  x_c | logvar_xc;
+SEED: 90291;
+BURN: 40000;
+ITER: 40000;

@@ -1,0 +1,17 @@
+DATA: data28.dat;
+VARIABLES: id y x1:x20;
+TRANSFORM: { i in 1:20 } : zx[i] = stand(x[i]);
+FIXED: zx1:zx20;
+MODEL:
+  { i in 1:20 } : y ~ zx[i]@b[i];
+  y@s2;
+PARAMETERS:
+  q ~ beta(1, 1);
+  { i in 1:20 } : d[i] ~ bernoulli(q);
+  { i in 1:20 } : b[i] ~ normal(0, s2 * (d[i]*1 + (1-d[i])*0.001));
+  nincl = d1:+:d20;
+SEED: 90291;
+BURN: 10000;
+ITER: 10000;
+OUTPUT: mean median stddev quant95 wald pvalue n_eff;
+OPTIONS: pinfo;
